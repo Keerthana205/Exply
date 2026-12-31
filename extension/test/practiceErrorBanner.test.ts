@@ -4,7 +4,7 @@ import {
   shouldShowSwitchToGeneratedButton,
 } from "../webview/PracticeView";
 
-describe("Practice error banner visibility (BUG-07)", () => {
+describe("Practice error banner visibility", () => {
   it("shows banner for AI quota, unavailable, invalid output, and network errors", () => {
     expect(
       shouldShowPracticeErrorBanner(

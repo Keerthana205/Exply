@@ -2,7 +2,7 @@ import { describe, expect, it } from "vitest";
 import { validateSelection } from "../src/context/selectionCollector";
 
 describe("validateSelection", () => {
-  it("rejects empty selection (T-01)", () => {
+  it("rejects empty selection", () => {
     const res = validateSelection({
       languageId: "python",
       isEmpty: true,

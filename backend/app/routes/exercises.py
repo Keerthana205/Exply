@@ -99,7 +99,7 @@ async def get_or_generate_exercise(
                 ex_type,
                 type(exc).__name__,
             )
-            # T-08: invalid generated item or key -> discard and serve a curated item.
+            # Invalid generated item or key -> discard and serve a curated item.
             seeds = await supabase.list_exercises(
                 user_token=user.token,
                 concept_code=body.concept_code,
@@ -181,7 +181,7 @@ async def submit_attempt(
     ai: AIClient = Depends(get_ai_client),
     limiter: RateLimiter = Depends(get_rate_limiter),
 ) -> dict[str, Any]:
-    # T-10: idempotent check first — duplicate submit returns existing attempt.
+    # Idempotent check first — duplicate submit returns existing attempt.
     existing = await supabase.get_attempt_by_idempotency_key(
         user_id=user.user_id,
         user_token=user.token,

@@ -135,10 +135,5 @@ npm run build
 
 ## Documentation
 
-- Product Requirements Document: [docs/PRD.md](docs/PRD.md)
-- Progress Log: [docs/PROGRESS.md](docs/PROGRESS.md)
-- Design Decisions: [docs/DECISIONS.md](docs/DECISIONS.md)
-- Demo Script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)
 - Privacy Policy: [docs/PRIVACY.md](docs/PRIVACY.md)
 - Terms of Use: [docs/TERMS.md](docs/TERMS.md)
-- Agent Rules: [AGENTS.md](AGENTS.md)

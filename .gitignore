@@ -31,3 +31,10 @@ extension/out/
 .DS_Store
 Thumbs.db
 .vscode-test/
+
+# Local agent instructions and internal docs (kept locally, not pushed)
+AGENTS.md
+docs/PRD.md
+docs/PROGRESS.md
+docs/DEMO_SCRIPT.md
+docs/DECISIONS.md

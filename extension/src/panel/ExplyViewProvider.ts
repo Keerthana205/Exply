@@ -1494,7 +1494,7 @@ export class ExplyViewProvider implements vscode.WebviewViewProvider {
   private async handleMessage(raw: unknown): Promise<void> {
     const msg = parseWebviewMessage(raw);
     if (!msg) {
-      // T-02: Ignore malformed messages and log without payload content.
+      // Ignore malformed messages and log without payload content.
       console.warn("Exply: ignored malformed webview message");
       return;
     }

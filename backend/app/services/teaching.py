@@ -32,7 +32,7 @@ from app.services.traceback_parser import ParsedTraceback, truncate_error_text
 
 PROMPTS_DIR = Path(__file__).resolve().parent.parent.parent / "prompts"
 
-# Per-user limit: 10 AI calls per 60 seconds (PRD Section 15).
+# Per-user limit: 10 AI calls per 60 seconds.
 AI_RATE_LIMIT_MAX = 10
 AI_RATE_LIMIT_WINDOW_S = 60.0
 
@@ -233,7 +233,7 @@ def format_numbered_code(code: str, start_line: int) -> str:
 
 
 def select_mentor_strategy(just_explain: bool, stuck_count: int) -> str:
-    """Deterministic strategy selection (first match wins, PRD Section 15)."""
+    """Deterministic strategy selection (first match wins)."""
     if just_explain or stuck_count >= 2:
         return "explain_directly"
     return "ask_question"

@@ -845,7 +845,7 @@ class SupabaseClient:
             raise AppError(503, "DB_UNAVAILABLE", _MSG_DB_UNAVAILABLE) from exc
 
     async def delete_user_learning_data(self, user_id: str) -> None:
-        """Erase all learner-owned rows in safe FK order (T-20)."""
+        """Erase all learner-owned rows in safe FK order."""
         if not self._configured:
             raise AppError(503, "DB_UNAVAILABLE", _MSG_NOT_CONFIGURED)
         deletes = [

@@ -342,7 +342,7 @@ def test_t09_hints_in_order_and_409_on_skipped_level_and_level5_confirm() -> Non
     assert r1.status_code == 200
     assert r1.json()["level"] == 1
 
-    # T-09: request level 3 after level 1 -> 409
+    # Request level 3 after level 1 -> 409
     r_skip = client.post(
         "/v1/hints",
         headers=headers,

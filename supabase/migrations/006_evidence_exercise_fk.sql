@@ -1,5 +1,5 @@
 -- Migration 6: Enforce foreign key on public.evidence(exercise_id) -> public.exercises(id)
--- Fixes BUG-05 where migration 005's `ADD COLUMN IF NOT EXISTS ... REFERENCES ...`
+-- Fixes migration 005 where `ADD COLUMN IF NOT EXISTS ... REFERENCES ...`
 -- was a no-op because migration 002 already created evidence.exercise_id without a FK.
 -- Run this in Supabase Dashboard -> SQL Editor -> New query.
 

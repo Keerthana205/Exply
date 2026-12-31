@@ -1,4 +1,4 @@
-"""Phase 6 dashboard and delete-data tests (includes T-20)."""
+"""Phase 6 dashboard and delete-data tests."""
 
 from typing import Any
 

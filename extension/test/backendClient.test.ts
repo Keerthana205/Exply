@@ -24,7 +24,7 @@ describe("BackendClient", () => {
     expect(status.dbReachable).toBe(true);
   });
 
-  it("refreshes token once and retries after 401 (T-03)", async () => {
+  it("refreshes token once and retries after 401", async () => {
     const fetchMock = vi
       .fn()
       .mockResolvedValueOnce(

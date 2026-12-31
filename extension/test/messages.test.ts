@@ -72,7 +72,7 @@ describe("parseWebviewMessage", () => {
     ).toBeNull();
   });
 
-  it("rejects unknown or malformed messages (T-02)", () => {
+  it("rejects unknown or malformed messages", () => {
     expect(parseWebviewMessage(null)).toBeNull();
     expect(parseWebviewMessage("not an object")).toBeNull();
     expect(

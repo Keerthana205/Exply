@@ -91,7 +91,7 @@ export class BackendClient {
       return this.parseResponse<T>(first);
     }
 
-    // T-03: On 401, refresh the session once and retry the request.
+    // On 401, refresh the session once and retry the request.
     const refreshed = await this.tokenProvider.refreshAccessToken();
     if (!refreshed) {
       throw new BackendApiError(

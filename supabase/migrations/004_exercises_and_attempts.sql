@@ -70,7 +70,7 @@ create policy exercises_select_seed_or_own on public.exercises
   for select to authenticated
   using (owner_id is null or (select auth.uid()) = owner_id);
 
--- exercise_keys: NO policy for authenticated (never client readable, T-05).
+-- exercise_keys: NO policy for authenticated (never client readable).
 
 -- Attempts: authenticated users may read only their own rows.
 drop policy if exists attempts_select_own on public.attempts;

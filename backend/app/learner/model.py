@@ -1,4 +1,4 @@
-"""Pure deterministic learner knowledge modelling and recommendation rules (PRD Sections 16-17).
+"""Pure deterministic learner knowledge modelling and recommendation rules.
 
 This module has no I/O or database dependencies so every rule is 100% unit-testable
 with explicit clocks and event fixtures.
@@ -75,7 +75,7 @@ def _hint_weight(hint_level: int) -> float:
 
 
 def effective_attempt_weight(event: EvidenceEvent) -> float:
-    """Compute effective weight per PRD Section 16 multipliers."""
+    """Compute effective weight using source and evaluator multipliers."""
     base = _hint_weight(event.hint_level)
     if base <= 0.0:
         return 0.0
@@ -266,7 +266,7 @@ def compute_misconceptions(
         first_seen = _ensure_utc(obs[0].occurred_at)
         last_seen = _ensure_utc(obs[-1].occurred_at)
 
-        # Deduplicate retries of the exact same item/session (T-16).
+        # Deduplicate retries of the exact same item/session.
         distinct_keys: dict[str, EvidenceEvent] = {}
         for o in obs:
             key = o.exercise_id or o.source_id
@@ -428,7 +428,7 @@ def build_learner_context(
 ) -> str:
     """Format concise learner history for injection into Explain/Mentor/Debug/Hint prompts.
 
-    Disputed misconceptions are strictly excluded (T-17). At most 2 active misconceptions included.
+    Disputed misconceptions are strictly excluded. At most 2 active misconceptions included.
     """
     descs = misconception_descriptions or {}
     lines: list[str] = []

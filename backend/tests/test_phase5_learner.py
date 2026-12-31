@@ -1,4 +1,4 @@
-"""Phase 5 learner intelligence tests covering T-11 through T-18 (PRD Section 21)."""
+"""Phase 5 learner intelligence tests."""
 
 from datetime import UTC, datetime, timedelta
 
