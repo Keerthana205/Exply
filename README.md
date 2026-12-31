@@ -1,4 +1,4 @@
-# Exply
+# <img src="extension/media/exply-logo.png" alt="Exply logo" width="32" align="absmiddle" /> Exply
 
 Think. Understand. Solve.
 
