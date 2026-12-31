@@ -381,9 +381,6 @@ export function App() {
   const [draft, setDraft] = useState("");
   const [agreeChecked, setAgreeChecked] = useState(false);
   const [whyExpanded, setWhyExpanded] = useState(false);
-  const [expandedPreventionIds, setExpandedPreventionIds] = useState<Set<string>>(
-    () => new Set()
-  );
   const [answeringCheck, setAnsweringCheck] = useState(false);
   const [tracebackDraft, setTracebackDraft] = useState("");
   const [showTracebackExample, setShowTracebackExample] = useState(false);
@@ -450,7 +447,6 @@ export function App() {
   useEffect(() => {
     setAnsweringCheck(false);
     setConfirmLevel5(false);
-    setExpandedPreventionIds(new Set());
   }, [state.learn.sessionId]);
 
   // Show a notice if an AI request takes longer than 10 seconds.
@@ -881,53 +877,10 @@ export function App() {
                   Answer below
                 </button>
               )}
-              {!isLatest || expandedPreventionIds.has(item.id) ? (
-                <div className="disclosure">
-                  {isLatest && (
-                    <button
-                      type="button"
-                      className="disclosure-trigger"
-                      aria-expanded={true}
-                      onClick={() =>
-                        setExpandedPreventionIds((prev) => {
-                          const next = new Set(prev);
-                          next.delete(item.id);
-                          return next;
-                        })
-                      }
-                    >
-                      <span>Prevention tip</span>
-                      <span className="disclosure-symbol" aria-hidden="true">
-                        -
-                      </span>
-                    </button>
-                  )}
-                  <div className={isLatest ? "disclosure-body" : undefined}>
-                    <p className="meta-text">
-                      <strong>Prevention:</strong> {d.prevention}
-                    </p>
-                  </div>
-                </div>
-              ) : (
-                <div className="disclosure">
-                  <button
-                    type="button"
-                    className="disclosure-trigger"
-                    aria-expanded={false}
-                    onClick={() =>
-                      setExpandedPreventionIds((prev) => {
-                        const next = new Set(prev);
-                        next.add(item.id);
-                        return next;
-                      })
-                    }
-                  >
-                    <span>Prevention tip</span>
-                    <span className="disclosure-symbol" aria-hidden="true">
-                      +
-                    </span>
-                  </button>
-                </div>
+              {!isLatest && (
+                <p className="meta-text">
+                  <strong>Prevention:</strong> {d.prevention}
+                </p>
               )}
           </div>
         </article>
