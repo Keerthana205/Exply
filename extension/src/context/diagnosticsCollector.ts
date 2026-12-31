@@ -49,3 +49,18 @@ export function extractLineFromErrorText(errorText: string): number | null {
   }
   return null;
 }
+
+export function sanitizeDiagnosticMessage(message: string): string {
+  // Replace file:/// URIs (including URL-encoded spaces/drive letters) with basename only.
+  return message.replace(/file:\/\/\/[^\s,)"']+/gi, (match) => {
+    const decoded = (() => {
+      try {
+        return decodeURIComponent(match);
+      } catch {
+        return match;
+      }
+    })();
+    const parts = decoded.replace(/\\/g, "/").split("/");
+    return parts[parts.length - 1] || "file.py";
+  });
+}

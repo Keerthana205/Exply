@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   extractLineExcerpt,
   extractLineFromErrorText,
+  sanitizeDiagnosticMessage,
 } from "../src/context/diagnosticsCollector";
 
 describe("diagnosticsCollector", () => {
@@ -28,5 +29,13 @@ describe("diagnosticsCollector", () => {
     const extracted = result.codeExcerpt.split("\n");
     expect(extracted[0]).toBe("line_10");
     expect(extracted[extracted.length - 1]).toBe("line_40");
+  });
+
+  it("strips file:/// URIs from diagnostic messages down to filename", () => {
+    const raw =
+      "SyntaxError: '(' was never closed (file:///c%3A/Users/devan/Keerthana/VS%20CODING/sample.py, line 4)";
+    expect(sanitizeDiagnosticMessage(raw)).toBe(
+      "SyntaxError: '(' was never closed (sample.py, line 4)"
+    );
   });
 });

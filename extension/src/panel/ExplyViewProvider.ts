@@ -28,6 +28,7 @@ import { SupabaseAuthClient, parseAuthCallbackType } from "../auth/supabaseAuth"
 import {
   extractLineExcerpt,
   extractLineFromErrorText,
+  sanitizeDiagnosticMessage,
 } from "../context/diagnosticsCollector";
 import { InlineAnnotationManager } from "../context/inlineAnnotations";
 import { validateSelection } from "../context/selectionCollector";
@@ -403,7 +404,7 @@ export class ExplyViewProvider implements vscode.WebviewViewProvider {
           : diag.severity === vscode.DiagnosticSeverity.Warning
             ? "warning"
             : "info",
-      message: diag.message,
+      message: sanitizeDiagnosticMessage(diag.message),
     }));
   }
 
