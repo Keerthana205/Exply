@@ -226,6 +226,8 @@ export class ExplyViewProvider implements vscode.WebviewViewProvider {
 
   public async openTab(tab: TabId): Promise<void> {
     this.activeTab = tab;
+    this.profilePage = { ...this.profilePage, open: false };
+    this.historyMenuOpen = false;
     await vscode.commands.executeCommand("exply.sidebar.focus");
     await this.pushState();
   }
