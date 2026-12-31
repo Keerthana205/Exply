@@ -4,6 +4,11 @@
   "description": "Think. Understand. Solve. An AI-powered Python learning mentor for VS Code.",
   "version": "0.1.0",
   "publisher": "exply-local",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Keerthana205/Exply.git",
+    "directory": "extension"
+  },
   "engines": {
     "vscode": "^1.95.0"
   },
