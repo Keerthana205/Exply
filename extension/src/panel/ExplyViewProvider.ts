@@ -76,6 +76,11 @@ const EMPTY_PROGRESS: ProgressState = {
   deleteSuccess: false,
 };
 
+const DEFAULT_BACKEND_URL = "https://exply-rust.vercel.app";
+const DEFAULT_SUPABASE_URL = "https://kogdylzgsncduzgpkkmq.supabase.co";
+const DEFAULT_SUPABASE_PUBLISHABLE_KEY =
+  "sb_publishable_XDYhrsACWNzTVI33AJS9IQ_2W1C6F0X";
+
 const EMPTY_PROFILE_PAGE: ProfilePageState = {
   open: false,
   loading: false,
@@ -145,9 +150,12 @@ export class ExplyViewProvider implements vscode.WebviewViewProvider {
       () => {
         const cfg = vscode.workspace.getConfiguration("exply");
         return {
-          supabaseUrl: cfg.get<string>("supabaseUrl", ""),
-          publishableKey: cfg.get<string>("supabasePublishableKey", ""),
-          backendUrl: cfg.get<string>("backendUrl", "http://127.0.0.1:8000"),
+          supabaseUrl: cfg.get<string>("supabaseUrl", DEFAULT_SUPABASE_URL),
+          publishableKey: cfg.get<string>(
+            "supabasePublishableKey",
+            DEFAULT_SUPABASE_PUBLISHABLE_KEY
+          ),
+          backendUrl: cfg.get<string>("backendUrl", DEFAULT_BACKEND_URL),
         };
       },
       nodeHttpFetch
@@ -156,7 +164,7 @@ export class ExplyViewProvider implements vscode.WebviewViewProvider {
     this.backend = new BackendClient(
       () => {
         const cfg = vscode.workspace.getConfiguration("exply");
-        return cfg.get<string>("backendUrl", "http://127.0.0.1:8000");
+        return cfg.get<string>("backendUrl", DEFAULT_BACKEND_URL);
       },
       {
         getAccessToken: async () => (await this.auth.getSession())?.accessToken ?? null,

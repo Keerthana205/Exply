@@ -158,18 +158,18 @@
       "properties": {
         "exply.backendUrl": {
           "type": "string",
-          "default": "http://127.0.0.1:8000",
-          "description": "Local URL of the Exply FastAPI backend."
+          "default": "https://exply-rust.vercel.app",
+          "description": "URL of the Exply FastAPI backend. Uses the hosted Vercel backend by default; developers running the backend locally can override this with http://127.0.0.1:8000."
         },
         "exply.supabaseUrl": {
           "type": "string",
-          "default": "",
-          "description": "Supabase project URL (for example https://YOUR_PROJECT_REF.supabase.co)."
+          "default": "https://kogdylzgsncduzgpkkmq.supabase.co",
+          "description": "Supabase project URL. Defaults to Exply's hosted project; developers can override this with their own project URL."
         },
         "exply.supabasePublishableKey": {
           "type": "string",
-          "default": "",
-          "description": "Supabase publishable key (sb_publishable_...). Never put the secret key here."
+          "default": "sb_publishable_XDYhrsACWNzTVI33AJS9IQ_2W1C6F0X",
+          "description": "Supabase publishable key (sb_publishable_...). Defaults to Exply's hosted project; developers can override this. Never put the secret key here."
         }
       }
     }

@@ -11,9 +11,18 @@ Exply is a VS Code extension that helps Python beginners understand code, debug 
 - **Debugging & progressive hints:** reads live editor diagnostics and pasted terminal errors, skips library frames to point to user code, and provides 5-level sequential hints (with confirmation on Level 5)
 - **Practice (6 exercise types):** AI-generated and Exercise library items (48 verified seed exercises across 12 Python concepts and 30 tracked mistake types), idempotent submissions, AST checking for blanks, and self-reported test checks (Exply never executes learner code)
 - **Evidence-based learner model & Progress dashboard:** concept states, activity counts, common mistakes with dispute control, session restoration, recommendations, and delete data / delete account controls
-- **Authentication & safety:** email/password sign-up with email verification, Google OAuth, Forgot Password to Set New Password (PKCE), local auth proxy on `127.0.0.1:8000`, rolling 24-hour AI usage limit (30 requests/user), strict RLS policies, and secret redaction before Gemini calls
+- **Authentication & safety:** email/password sign-up with email verification, Google OAuth, Forgot Password to Set New Password (PKCE), backend auth proxy, rolling 24-hour AI usage limit (30 requests/user), strict RLS policies, and secret redaction before Gemini calls
 
-## Prerequisites (Windows)
+## Using Exply (Normal Users)
+
+Exply works out of the box with zero configuration. It automatically connects to the hosted Vercel backend (`https://exply-rust.vercel.app`) and the configured Supabase project. You do **not** need to install Python, run FastAPI locally, configure Supabase settings, or supply a Gemini API key.
+
+1. Install the Exply VS Code extension (VS Code 1.95 or newer).
+2. Open the Exply icon in the Activity Bar and sign in or create an account.
+
+## Local Developer Setup (Windows)
+
+Developers who want to run the backend locally or contribute to Exply need:
 
 - VS Code 1.95 or newer
 - Node.js LTS (22.x verified)
@@ -21,8 +30,6 @@ Exply is a VS Code extension that helps Python beginners understand code, debug 
 - Git
 - Free Supabase project
 - Free Gemini API key from Google AI Studio
-
-## Fresh Setup
 
 ### 1. Supabase Database & Auth
 
@@ -83,10 +90,11 @@ npm run build
 
 Open the repository root in VS Code and press `F5` to launch the Extension Development Host.
 
-In Settings (`Ctrl+,`), search for `Exply` and set:
+In Settings (`Ctrl+,`), search for `Exply` to override the defaults when using a local backend or a different Supabase project:
 
-- `exply.supabaseUrl`
-- `exply.supabasePublishableKey`
+- `exply.backendUrl` -> `http://127.0.0.1:8000` (overrides the hosted Vercel default)
+- `exply.supabaseUrl` -> your Supabase project URL
+- `exply.supabasePublishableKey` -> your Supabase publishable key (`sb_publishable_...`)
 
 Do not place `SUPABASE_SECRET_KEY` or `GEMINI_API_KEY` in VS Code settings.
 
