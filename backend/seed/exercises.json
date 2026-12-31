@@ -1,0 +1,615 @@
+[
+  {
+    "id": "10000000-0000-4000-8000-000000000101",
+    "concept_code": "variables_and_types",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "a = 5\nb = a\na = 10\nprint(b)"},
+    "answer_key": {"expected_output": "5", "misconception_code": "VAR_REASSIGN_ORDER"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000102",
+    "concept_code": "variables_and_types",
+    "type": "mcq",
+    "difficulty": 1,
+    "prompt": {
+      "question": "What is the result of '5' + '3' in Python?",
+      "options": [
+        {"key": "a", "text": "8"},
+        {"key": "b", "text": "53"},
+        {"key": "c", "text": "TypeError"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "b",
+      "wrong_misconceptions": {"a": "VAR_STR_INT_CONFUSION", "c": "VAR_STR_INT_CONFUSION"},
+      "explanation": "Both values are strings, so + concatenates them into '53'."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000103",
+    "concept_code": "variables_and_types",
+    "type": "fill_blank",
+    "difficulty": 1,
+    "prompt": {"question": "Convert the string s = '42' to an integer.", "template": "num = ___"},
+    "answer_key": {"accepted_ast": ["int(s)"], "explanation": "int(s) converts the numeric string s to an integer."}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000104",
+    "concept_code": "variables_and_types",
+    "type": "explain_code",
+    "difficulty": 1,
+    "prompt": {"question": "Explain why x changes type after these two lines.", "code": "x = 10\nx = 'hello'"},
+    "answer_key": {
+      "checklist": [
+        "States that x first refers to an integer",
+        "States that x is rebound to a string"
+      ],
+      "explanation": "Python variables are dynamically typed names rebound to values."
+    }
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000000201",
+    "concept_code": "operators_and_expressions",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "print(2 + 3 * 4)"},
+    "answer_key": {"expected_output": "14", "misconception_code": "OP_PRECEDENCE"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000202",
+    "concept_code": "operators_and_expressions",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "print(7 // 2)"},
+    "answer_key": {"expected_output": "3", "misconception_code": "OP_INT_DIV_CONFUSION"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000203",
+    "concept_code": "operators_and_expressions",
+    "type": "mcq",
+    "difficulty": 1,
+    "prompt": {
+      "question": "Which expression checks if x is divisible by 2?",
+      "options": [
+        {"key": "a", "text": "x / 2 == 0"},
+        {"key": "b", "text": "x % 2 == 0"},
+        {"key": "c", "text": "x // 2 == 0"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "b",
+      "wrong_misconceptions": {"a": "OP_INT_DIV_CONFUSION", "c": "OP_INT_DIV_CONFUSION"},
+      "explanation": "The modulo operator % returns the remainder; 0 means evenly divisible."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000204",
+    "concept_code": "operators_and_expressions",
+    "type": "fill_blank",
+    "difficulty": 2,
+    "prompt": {"question": "Compute 2 raised to the power of n.", "template": "result = ___"},
+    "answer_key": {"accepted_ast": ["2 ** n", "pow(2, n)"], "explanation": "** is Python's exponentiation operator."}
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000000301",
+    "concept_code": "conditionals",
+    "type": "find_bug",
+    "difficulty": 1,
+    "prompt": {
+      "question": "Which line has a bug when checking if x equals 5?",
+      "code": "1: x = 5\n2: if x = 5:\n3:     print('five')",
+      "options": [
+        {"key": "1", "text": "Line 1"},
+        {"key": "2", "text": "Line 2"},
+        {"key": "3", "text": "Line 3"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "2",
+      "wrong_misconceptions": {"1": "COND_ASSIGN_COMPARE", "3": "COND_ASSIGN_COMPARE"},
+      "explanation": "Line 2 uses assignment (=) instead of equality comparison (==)."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000302",
+    "concept_code": "conditionals",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "score = 85\nif score >= 80:\n    print('B')\nelif score >= 70:\n    print('C')"},
+    "answer_key": {"expected_output": "B", "misconception_code": "COND_ELIF_ALL"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000303",
+    "concept_code": "conditionals",
+    "type": "mcq",
+    "difficulty": 1,
+    "prompt": {
+      "question": "How many branches of an if/elif/else statement can run in one pass?",
+      "options": [
+        {"key": "a", "text": "At most one"},
+        {"key": "b", "text": "All branches whose condition is True"},
+        {"key": "c", "text": "Always two"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "a",
+      "wrong_misconceptions": {"b": "COND_ELIF_ALL", "c": "COND_ELIF_ALL"},
+      "explanation": "Python stops checking remaining elif/else branches after the first match."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000304",
+    "concept_code": "conditionals",
+    "type": "fill_blank",
+    "difficulty": 1,
+    "prompt": {"question": "Write the condition checking whether x equals 0.", "template": "if ___:"},
+    "answer_key": {"accepted_ast": ["x == 0", "0 == x"], "explanation": "Use == to compare x with 0."}
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000000401",
+    "concept_code": "loops",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "total = 0\nfor i in range(4):\n    total += i\nprint(total)"},
+    "answer_key": {"expected_output": "6", "misconception_code": "LOOP_OFF_BY_ONE"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000402",
+    "concept_code": "loops",
+    "type": "mcq",
+    "difficulty": 1,
+    "prompt": {
+      "question": "Which numbers does range(1, 4) generate?",
+      "options": [
+        {"key": "a", "text": "1, 2, 3"},
+        {"key": "b", "text": "1, 2, 3, 4"},
+        {"key": "c", "text": "0, 1, 2, 3"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "a",
+      "wrong_misconceptions": {"b": "LOOP_OFF_BY_ONE", "c": "LOOP_OFF_BY_ONE"},
+      "explanation": "range(start, stop) starts at 1 and stops before 4."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000403",
+    "concept_code": "loops",
+    "type": "predict_output",
+    "difficulty": 2,
+    "prompt": {"question": "What does this code print?", "code": "out = []\nfor i in range(4):\n    if i == 2:\n        continue\n    out.append(i)\nprint(out)"},
+    "answer_key": {"expected_output": "[0, 1, 3]", "misconception_code": "LOOP_BREAK_CONTINUE"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000404",
+    "concept_code": "loops",
+    "type": "coding_problem",
+    "difficulty": 2,
+    "prompt": {
+      "question": "Write a function sum_evens(nums) that returns the sum of all even integers in nums.",
+      "test_script": "assert sum_evens([1, 2, 3, 4]) == 6\nassert sum_evens([1, 3, 5]) == 0\nprint('PASS: sum_evens')",
+      "expected_line": "PASS: sum_evens"
+    },
+    "answer_key": {"expected_output": "PASS: sum_evens", "explanation": "Loop through nums and add each value where n % 2 == 0."}
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000000501",
+    "concept_code": "strings",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "s = 'python'\ns.upper()\nprint(s)"},
+    "answer_key": {"expected_output": "python", "misconception_code": "STR_IMMUTABLE"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000502",
+    "concept_code": "strings",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "print('abcdef'[1:4])"},
+    "answer_key": {"expected_output": "bcd", "misconception_code": "STR_SLICE_END"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000503",
+    "concept_code": "strings",
+    "type": "fill_blank",
+    "difficulty": 1,
+    "prompt": {"question": "Return the first character of string word.", "template": "first = ___"},
+    "answer_key": {"accepted_ast": ["word[0]"], "explanation": "Python strings use 0-based indexing."}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000504",
+    "concept_code": "strings",
+    "type": "mcq",
+    "difficulty": 1,
+    "prompt": {
+      "question": "Why does s.lower() not change s itself?",
+      "options": [
+        {"key": "a", "text": "Strings are immutable and lower() returns a new string"},
+        {"key": "b", "text": "lower() only works inside print()"},
+        {"key": "c", "text": "You must call lower(s)"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "a",
+      "wrong_misconceptions": {"b": "STR_IMMUTABLE", "c": "STR_IMMUTABLE"},
+      "explanation": "Strings cannot be modified in place; assign the returned value."
+    }
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000000601",
+    "concept_code": "lists",
+    "type": "predict_output",
+    "difficulty": 2,
+    "prompt": {"question": "What does this code print?", "code": "a = [1, 2]\nb = a\nb.append(3)\nprint(a)"},
+    "answer_key": {"expected_output": "[1, 2, 3]", "misconception_code": "LIST_ALIAS"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000602",
+    "concept_code": "lists",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "nums = [1, 2]\nres = nums.append(3)\nprint(res)"},
+    "answer_key": {"expected_output": "None", "misconception_code": "LIST_APPEND_RETURN"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000603",
+    "concept_code": "lists",
+    "type": "find_bug",
+    "difficulty": 1,
+    "prompt": {
+      "question": "Which line causes an IndexError?",
+      "code": "1: items = [10, 20, 30]\n2: idx = len(items)\n3: print(items[idx])",
+      "options": [
+        {"key": "1", "text": "Line 1"},
+        {"key": "2", "text": "Line 2"},
+        {"key": "3", "text": "Line 3"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "3",
+      "wrong_misconceptions": {"1": "LIST_INDEX_BOUNDS", "2": "LIST_INDEX_BOUNDS"},
+      "explanation": "The last valid index is len(items) - 1 (2), so items[3] raises IndexError."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000604",
+    "concept_code": "lists",
+    "type": "fill_blank",
+    "difficulty": 2,
+    "prompt": {"question": "Make a shallow copy of list original.", "template": "copy_list = ___"},
+    "answer_key": {"accepted_ast": ["original.copy()", "original[:]", "list(original)"], "explanation": "copy(), [:], or list() creates a separate list object."}
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000000701",
+    "concept_code": "dicts_and_sets",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "d = {'a': 1}\nprint(d.get('b', 0))"},
+    "answer_key": {"expected_output": "0", "misconception_code": "DICT_KEY_ERROR"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000702",
+    "concept_code": "dicts_and_sets",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "print(len({1, 2, 2, 3, 3}))"},
+    "answer_key": {"expected_output": "3", "misconception_code": "DICT_SET_ORDER"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000703",
+    "concept_code": "dicts_and_sets",
+    "type": "mcq",
+    "difficulty": 1,
+    "prompt": {
+      "question": "Which safely reads key 'age' from dict user with fallback 0?",
+      "options": [
+        {"key": "a", "text": "user['age']"},
+        {"key": "b", "text": "user.get('age', 0)"},
+        {"key": "c", "text": "user.age"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "b",
+      "wrong_misconceptions": {"a": "DICT_KEY_ERROR", "c": "DICT_KEY_ERROR"},
+      "explanation": "get() returns the default value instead of raising KeyError."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000704",
+    "concept_code": "dicts_and_sets",
+    "type": "fill_blank",
+    "difficulty": 1,
+    "prompt": {"question": "Check if key 'id' exists in dictionary data.", "template": "found = ___"},
+    "answer_key": {"accepted_ast": ["'id' in data", "\"id\" in data"], "explanation": "The in operator checks dictionary keys."}
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000000801",
+    "concept_code": "functions",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "def add(a, b):\n    print(a + b)\nresult = add(2, 3)\nprint(result)"},
+    "answer_key": {"expected_output": "5\nNone", "misconception_code": "FUNC_PRINT_VS_RETURN"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000802",
+    "concept_code": "functions",
+    "type": "mcq",
+    "difficulty": 1,
+    "prompt": {
+      "question": "What does a function return if it has no return statement?",
+      "options": [
+        {"key": "a", "text": "The last printed value"},
+        {"key": "b", "text": "0"},
+        {"key": "c", "text": "None"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "c",
+      "wrong_misconceptions": {"a": "FUNC_PRINT_VS_RETURN", "b": "FUNC_PRINT_VS_RETURN"},
+      "explanation": "Functions without an explicit return always return None."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000803",
+    "concept_code": "functions",
+    "type": "fill_blank",
+    "difficulty": 1,
+    "prompt": {"question": "Return the double of x from a function.", "template": "def double(x):\n    ___"},
+    "answer_key": {"accepted_ast": ["return x * 2", "return 2 * x", "return x + x"], "explanation": "Use return to send the computed value back to the caller."}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000804",
+    "concept_code": "functions",
+    "type": "explain_code",
+    "difficulty": 2,
+    "prompt": {"question": "Why is using a default list parameter risky here?", "code": "def add_item(x, items=[]):\n    items.append(x)\n    return items"},
+    "answer_key": {
+      "checklist": [
+        "States that the default list is created once and shared across calls",
+        "Suggests using None as the default value"
+      ],
+      "explanation": "Mutable default arguments persist across function calls."
+    }
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000000901",
+    "concept_code": "scope",
+    "type": "predict_output",
+    "difficulty": 2,
+    "prompt": {"question": "What does this code print?", "code": "x = 1\ndef change():\n    x = 5\nchange()\nprint(x)"},
+    "answer_key": {"expected_output": "1", "misconception_code": "SCOPE_LOCAL_SHADOW"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000902",
+    "concept_code": "scope",
+    "type": "mcq",
+    "difficulty": 2,
+    "prompt": {
+      "question": "Inside a function, assigning to x without 'global x' creates:",
+      "options": [
+        {"key": "a", "text": "A local variable inside the function"},
+        {"key": "b", "text": "A change to the global variable x"},
+        {"key": "c", "text": "A syntax error"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "a",
+      "wrong_misconceptions": {"b": "SCOPE_LOCAL_SHADOW", "c": "SCOPE_LOCAL_SHADOW"},
+      "explanation": "Assignments inside a function create local variables by default."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000903",
+    "concept_code": "scope",
+    "type": "find_bug",
+    "difficulty": 2,
+    "prompt": {
+      "question": "Which line triggers UnboundLocalError when inc() runs?",
+      "code": "1: count = 0\n2: def inc():\n3:     count += 1",
+      "options": [
+        {"key": "1", "text": "Line 1"},
+        {"key": "2", "text": "Line 2"},
+        {"key": "3", "text": "Line 3"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "3",
+      "wrong_misconceptions": {"1": "SCOPE_UNBOUND_LOCAL", "2": "SCOPE_UNBOUND_LOCAL"},
+      "explanation": "Line 3 treats count as local because of assignment, then reads it before assignment."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000000904",
+    "concept_code": "scope",
+    "type": "explain_code",
+    "difficulty": 2,
+    "prompt": {"question": "Explain why print(msg) fails outside greet().", "code": "def greet():\n    msg = 'hi'\ngreet()\nprint(msg)"},
+    "answer_key": {
+      "checklist": [
+        "States msg is local to greet",
+        "States local variables are not accessible outside the function"
+      ],
+      "explanation": "msg only exists within greet's local scope."
+    }
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000001001",
+    "concept_code": "recursion",
+    "type": "find_bug",
+    "difficulty": 2,
+    "prompt": {
+      "question": "Why does fact(3) return None instead of 6?",
+      "code": "1: def fact(n):\n2:     if n <= 1: return 1\n3:     n * fact(n - 1)",
+      "options": [
+        {"key": "1", "text": "Line 1"},
+        {"key": "2", "text": "Line 2"},
+        {"key": "3", "text": "Line 3"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "3",
+      "wrong_misconceptions": {"1": "REC_RETURN_LOST", "2": "REC_NO_BASE"},
+      "explanation": "Line 3 computes n * fact(n - 1) without returning it."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000001002",
+    "concept_code": "recursion",
+    "type": "mcq",
+    "difficulty": 2,
+    "prompt": {
+      "question": "What happens if a recursive function has no reachable base case?",
+      "options": [
+        {"key": "a", "text": "It returns None immediately"},
+        {"key": "b", "text": "It raises RecursionError"},
+        {"key": "c", "text": "It runs exactly 10 times"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "b",
+      "wrong_misconceptions": {"a": "REC_NO_BASE", "c": "REC_NO_BASE"},
+      "explanation": "Without a base case, calls continue until Python hits the recursion limit."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000001003",
+    "concept_code": "recursion",
+    "type": "predict_output",
+    "difficulty": 2,
+    "prompt": {"question": "What does this code print?", "code": "def f(n):\n    if n <= 0:\n        return 0\n    return n + f(n - 1)\nprint(f(3))"},
+    "answer_key": {"expected_output": "6", "misconception_code": "REC_RETURN_LOST"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000001004",
+    "concept_code": "recursion",
+    "type": "fill_blank",
+    "difficulty": 2,
+    "prompt": {"question": "Complete the recursive return step for factorial.", "template": "def fact(n):\n    if n <= 1:\n        return 1\n    ___"},
+    "answer_key": {"accepted_ast": ["return n * fact(n - 1)", "return fact(n - 1) * n"], "explanation": "Multiply n by the returned result of fact(n - 1)."}
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000001101",
+    "concept_code": "exceptions",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "try:\n    print('a')\n    x = 1 / 0\n    print('b')\nexcept ZeroDivisionError:\n    print('c')\nfinally:\n    print('d')"},
+    "answer_key": {"expected_output": "a\nc\nd", "misconception_code": "EXC_FINALLY_ORDER"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000001102",
+    "concept_code": "exceptions",
+    "type": "mcq",
+    "difficulty": 1,
+    "prompt": {
+      "question": "When does a finally block execute?",
+      "options": [
+        {"key": "a", "text": "Only if an exception occurs"},
+        {"key": "b", "text": "Only if no exception occurs"},
+        {"key": "c", "text": "Always, whether an exception occurred or not"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "c",
+      "wrong_misconceptions": {"a": "EXC_FINALLY_ORDER", "b": "EXC_FINALLY_ORDER"},
+      "explanation": "The finally block always executes after try/except."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000001103",
+    "concept_code": "exceptions",
+    "type": "mcq",
+    "difficulty": 2,
+    "prompt": {
+      "question": "Why should you avoid writing a bare 'except:' clause?",
+      "options": [
+        {"key": "a", "text": "It is a syntax error in Python 3"},
+        {"key": "b", "text": "It hides unexpected bugs and system exits"},
+        {"key": "c", "text": "It makes finally stop running"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "b",
+      "wrong_misconceptions": {"a": "EXC_BARE_EXCEPT", "c": "EXC_BARE_EXCEPT"},
+      "explanation": "Catching specific exceptions avoids swallowing unrelated errors."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000001104",
+    "concept_code": "exceptions",
+    "type": "predict_output",
+    "difficulty": 2,
+    "prompt": {"question": "What does this code print?", "code": "try:\n    int('abc')\n    print('ok')\nexcept ValueError:\n    print('bad')"},
+    "answer_key": {"expected_output": "bad", "misconception_code": "EXC_FLOW_CONTINUE"}
+  },
+
+  {
+    "id": "10000000-0000-4000-8000-000000001201",
+    "concept_code": "basic_classes",
+    "type": "find_bug",
+    "difficulty": 1,
+    "prompt": {
+      "question": "Which line is missing 'self' in the method definition?",
+      "code": "1: class Dog:\n2:     def bark():\n3:         return 'woof'",
+      "options": [
+        {"key": "1", "text": "Line 1"},
+        {"key": "2", "text": "Line 2"},
+        {"key": "3", "text": "Line 3"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "2",
+      "wrong_misconceptions": {"1": "CLS_MISSING_SELF", "3": "CLS_MISSING_SELF"},
+      "explanation": "Instance methods must accept self as their first parameter."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000001202",
+    "concept_code": "basic_classes",
+    "type": "predict_output",
+    "difficulty": 1,
+    "prompt": {"question": "What does this code print?", "code": "class Counter:\n    def __init__(self, n):\n        self.n = n\nc = Counter(7)\nprint(c.n)"},
+    "answer_key": {"expected_output": "7", "misconception_code": "CLS_INIT_CALL"}
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000001203",
+    "concept_code": "basic_classes",
+    "type": "mcq",
+    "difficulty": 2,
+    "prompt": {
+      "question": "Where should per-object attributes like name be assigned?",
+      "options": [
+        {"key": "a", "text": "On self inside __init__"},
+        {"key": "b", "text": "As a mutable list on the class body"},
+        {"key": "c", "text": "Inside a global variable"}
+      ]
+    },
+    "answer_key": {
+      "correct_option": "a",
+      "wrong_misconceptions": {"b": "CLS_CLASS_VS_INSTANCE", "c": "CLS_CLASS_VS_INSTANCE"},
+      "explanation": "Assigning to self inside __init__ gives each instance its own attribute."
+    }
+  },
+  {
+    "id": "10000000-0000-4000-8000-000000001204",
+    "concept_code": "basic_classes",
+    "type": "coding_problem",
+    "difficulty": 2,
+    "prompt": {
+      "question": "Write a class Box with __init__(self, value) storing self.value and get(self) returning self.value.",
+      "test_script": "b = Box(42)\nassert b.get() == 42\nprint('PASS: Box')",
+      "expected_line": "PASS: Box"
+    },
+    "answer_key": {"expected_output": "PASS: Box", "explanation": "Store value on self in __init__ and return self.value in get()."}
+  }
+]

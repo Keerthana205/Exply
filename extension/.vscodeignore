@@ -1,0 +1,14 @@
+.vscode/**
+.vscode-test/**
+src/**
+webview/**
+shared/**
+test/**
+node_modules/**
+*.map
+*.tsbuildinfo
+.env
+.env.*
+esbuild.config.mjs
+tsconfig.json
+vitest.config.ts

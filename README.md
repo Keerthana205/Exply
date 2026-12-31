@@ -1,0 +1,135 @@
+# Exply
+
+Think. Understand. Solve.
+
+Exply is a VS Code extension that helps Python beginners understand code, debug errors themselves, and practise concepts with an evidence-based learner model.
+
+## What Exply Includes
+
+- **Three sidebar tabs:** Learn, Practice, and Progress (plus Profile & AI Usage and Recent chats)
+- **Code explanation & Socratic mentor (Learn):** line-by-line walkthroughs synced to the active editor step, guiding questions before direct answers, and inline annotation toggle
+- **Debugging & progressive hints:** reads live editor diagnostics and pasted terminal errors, skips library frames to point to user code, and provides 5-level sequential hints (with confirmation on Level 5)
+- **Practice (6 exercise types):** AI-generated and Exercise library items (48 verified seed exercises across 12 Python concepts and 30 tracked mistake types), idempotent submissions, AST checking for blanks, and self-reported test checks (Exply never executes learner code)
+- **Evidence-based learner model & Progress dashboard:** concept states, activity counts, common mistakes with dispute control, session restoration, recommendations, and delete data / delete account controls
+- **Authentication & safety:** email/password sign-up with email verification, Google OAuth, Forgot Password to Set New Password (PKCE), local auth proxy on `127.0.0.1:8000`, rolling 24-hour AI usage limit (30 requests/user), strict RLS policies, and secret redaction before Gemini calls
+
+## Prerequisites (Windows)
+
+- VS Code 1.95 or newer
+- Node.js LTS (22.x verified)
+- Python 3.11 or newer (3.13 verified)
+- Git
+- Free Supabase project
+- Free Gemini API key from Google AI Studio
+
+## Fresh Setup
+
+### 1. Supabase Database & Auth
+
+1. Open **Supabase Dashboard -> SQL Editor -> New query** and run these migrations in order:
+   - `supabase/migrations/001_initial_schema.sql`
+   - `supabase/migrations/002_phase2_learning.sql`
+   - `supabase/migrations/003_debug_and_hints.sql`
+   - `supabase/migrations/004_exercises_and_attempts.sql`
+   - `supabase/migrations/005_learner_intelligence.sql`
+   - `supabase/migrations/006_evidence_exercise_fk.sql`
+2. Open **Authentication -> Sign In / Providers -> Email** and enable **Confirm email**.
+3. Open **Authentication -> URL Configuration -> Redirect URLs** and add:
+   - `vscode://exply-local.exply/auth-callback`
+   - (Optional for VS Code Insiders: `vscode-insiders://exply-local.exply/auth-callback`)
+
+### 2. Backend
+
+From the repository root in PowerShell:
+
+```powershell
+cd backend
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+Copy-Item ..\.env.example .env
+```
+
+Edit `backend/.env` and set `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, and `GEMINI_API_KEY`. Never commit `backend/.env`.
+
+Verify seeds and load them into Supabase:
+
+```powershell
+python scripts/verify_seeds.py
+python scripts/seed_db.py
+```
+
+Optional live Gemini smoke check:
+
+```powershell
+python scripts/gemini_smoke.py
+```
+
+Start the backend (binds to `127.0.0.1:8000` only, no browser CORS):
+
+```powershell
+uvicorn app.main:app --host 127.0.0.1 --port 8000
+```
+
+### 3. Extension
+
+From the repository root:
+
+```powershell
+cd extension
+npm install
+npm run build
+```
+
+Open the repository root in VS Code and press `F5` to launch the Extension Development Host.
+
+In Settings (`Ctrl+,`), search for `Exply` and set:
+
+- `exply.supabaseUrl`
+- `exply.supabasePublishableKey`
+
+Do not place `SUPABASE_SECRET_KEY` or `GEMINI_API_KEY` in VS Code settings.
+
+## Packaging a `.vsix`
+
+From `extension/` after running `npm run build`:
+
+```powershell
+npx @vscode/vsce package
+```
+
+Install in a clean VS Code profile:
+
+```powershell
+code --install-extension exply-0.1.0.vsix
+```
+
+## Running Tests
+
+Backend:
+
+```powershell
+cd backend
+.\.venv\Scripts\python.exe scripts\verify_seeds.py
+.\.venv\Scripts\python.exe -m ruff check app tests scripts
+.\.venv\Scripts\python.exe -m pytest -q
+```
+
+Extension:
+
+```powershell
+cd extension
+npm run typecheck
+npm test
+npm run build
+```
+
+## Documentation
+
+- Product Requirements Document: [docs/PRD.md](docs/PRD.md)
+- Progress Log: [docs/PROGRESS.md](docs/PROGRESS.md)
+- Design Decisions: [docs/DECISIONS.md](docs/DECISIONS.md)
+- Demo Script: [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md)
+- Privacy Policy: [docs/PRIVACY.md](docs/PRIVACY.md)
+- Terms of Use: [docs/TERMS.md](docs/TERMS.md)
+- Agent Rules: [AGENTS.md](AGENTS.md)

@@ -1,0 +1,196 @@
+{
+  "name": "exply",
+  "displayName": "Exply",
+  "description": "Think. Understand. Solve. An AI-powered Python learning mentor for VS Code.",
+  "version": "0.1.0",
+  "publisher": "exply-local",
+  "engines": {
+    "vscode": "^1.95.0"
+  },
+  "categories": [
+    "Education",
+    "Other"
+  ],
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onView:exply.sidebar",
+    "onCommand:exply.newChat",
+    "onCommand:exply.chatHistory",
+    "onCommand:exply.explainSelection",
+    "onCommand:exply.askSelection",
+    "onCommand:exply.debugError",
+    "onCommand:exply.openPractice",
+    "onCommand:exply.showProfile",
+    "onCommand:exply.openLegal",
+    "onCommand:exply.signOut"
+  ],
+  "contributes": {
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "exply",
+          "title": "Exply",
+          "icon": "media/exply-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "exply": [
+        {
+          "type": "webview",
+          "id": "exply.sidebar",
+          "name": "Exply"
+        }
+      ]
+    },
+    "commands": [
+      {
+        "command": "exply.newChat",
+        "title": "New chat",
+        "category": "Exply",
+        "icon": "$(add)"
+      },
+      {
+        "command": "exply.chatHistory",
+        "title": "Recent chats",
+        "category": "Exply",
+        "icon": "$(history)"
+      },
+      {
+        "command": "exply.explainSelection",
+        "title": "Exply: Explain Selection"
+      },
+      {
+        "command": "exply.askSelection",
+        "title": "Exply: Ask About Selection"
+      },
+      {
+        "command": "exply.debugError",
+        "title": "Exply: Debug This Error"
+      },
+      {
+        "command": "exply.openPractice",
+        "title": "Exply: Open Practice"
+      },
+      {
+        "command": "exply.showProfile",
+        "title": "Profile & AI Usage",
+        "category": "Exply",
+        "icon": "$(account)"
+      },
+      {
+        "command": "exply.openLegal",
+        "title": "Terms & Privacy",
+        "category": "Exply",
+        "icon": "$(law)"
+      },
+      {
+        "command": "exply.signOut",
+        "title": "Sign Out",
+        "category": "Exply",
+        "icon": "$(sign-out)"
+      }
+    ],
+    "menus": {
+      "view/title": [
+        {
+          "command": "exply.chatHistory",
+          "when": "view == exply.sidebar && exply.signedIn && exply.activeTab == 'learn'",
+          "group": "navigation@1"
+        },
+        {
+          "command": "exply.newChat",
+          "when": "view == exply.sidebar && exply.signedIn && exply.activeTab == 'learn'",
+          "group": "navigation@2"
+        },
+        {
+          "command": "exply.showProfile",
+          "when": "view == exply.sidebar && exply.signedIn",
+          "group": "1_main@1"
+        },
+        {
+          "command": "exply.signOut",
+          "when": "view == exply.sidebar && exply.signedIn",
+          "group": "9_logout@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "exply.explainSelection",
+          "when": "editorLangId == python && editorHasSelection",
+          "group": "exply@1"
+        },
+        {
+          "command": "exply.askSelection",
+          "when": "editorLangId == python && editorHasSelection",
+          "group": "exply@2"
+        },
+        {
+          "command": "exply.debugError",
+          "when": "editorLangId == python",
+          "group": "exply@3"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "exply.explainSelection",
+          "when": "editorLangId == python && editorHasSelection"
+        },
+        {
+          "command": "exply.askSelection",
+          "when": "editorLangId == python && editorHasSelection"
+        },
+        {
+          "command": "exply.debugError",
+          "when": "editorLangId == python"
+        },
+        {
+          "command": "exply.openPractice"
+        },
+        {
+          "command": "exply.signOut",
+          "when": "exply.signedIn"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Exply",
+      "properties": {
+        "exply.backendUrl": {
+          "type": "string",
+          "default": "http://127.0.0.1:8000",
+          "description": "Local URL of the Exply FastAPI backend."
+        },
+        "exply.supabaseUrl": {
+          "type": "string",
+          "default": "",
+          "description": "Supabase project URL (for example https://YOUR_PROJECT_REF.supabase.co)."
+        },
+        "exply.supabasePublishableKey": {
+          "type": "string",
+          "default": "",
+          "description": "Supabase publishable key (sb_publishable_...). Never put the secret key here."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/vscode": "^1.95.0",
+    "esbuild": "^0.24.0",
+    "typescript": "^5.7.0",
+    "vitest": "^2.1.0"
+  }
+}
