@@ -56,6 +56,7 @@ async def recompute_and_persist_learner_state(
     reassessment_hours: float | None = None,
     concepts: list[dict[str, Any]] | None = None,
     evidence_rows: list[dict[str, Any]] | None = None,
+    mis_types: list[dict[str, Any]] | None = None,
 ) -> tuple[dict[str, ConceptState], dict[str, MisconceptionState]]:
     delay = (
         float(reassessment_hours)
@@ -66,6 +67,8 @@ async def recompute_and_persist_learner_state(
         concepts = await supabase.list_concepts(user_token)
     if evidence_rows is None:
         evidence_rows = await supabase.list_evidence(user_id, user_token)
+    if mis_types is None:
+        mis_types = await supabase.list_misconception_types(user_token)
     existing_mis = await supabase.list_learner_misconceptions(user_id, user_token)
 
     disputed_map = {
@@ -103,6 +106,10 @@ async def recompute_and_persist_learner_state(
         reassessment_hours=delay,
         disputed_map=disputed_map,
     )
+    valid_mis_codes = {str(m["code"]) for m in mis_types}
+    mis_states = {
+        code: state for code, state in mis_states.items() if code in valid_mis_codes
+    }
     mis_rows = [
         {
             "user_id": user_id,

@@ -17,6 +17,7 @@ class FakeProgressSupabase:
         empty: bool = False,
     ) -> None:
         self.deleted_user_ids: list[str] = []
+        self.upserted_mis_rows: list[dict[str, Any]] = []
         self.call_counts: dict[str, int] = {}
         self.empty = empty
         self.evidence_by_user = evidence_by_user
@@ -86,6 +87,7 @@ class FakeProgressSupabase:
 
     async def upsert_learner_misconceptions(self, rows: list[dict[str, Any]]) -> None:
         self._count("upsert_learner_misconceptions")
+        self.upserted_mis_rows.extend(rows)
         return None
 
     async def list_attempts(
@@ -288,3 +290,48 @@ def test_get_progress_handles_empty_data_and_isolates_users() -> None:
     assert resp_b.json()["summary"]["exposed"] == 0
     assert iso_fake.call_counts["list_concepts"] == 2
     assert iso_fake.call_counts["list_evidence"] == 2
+
+
+def test_progress_ignores_unknown_misconception_code() -> None:
+    fake = FakeProgressSupabase(
+        evidence_by_user={
+            "user-a": [
+                {
+                    "id": "e1",
+                    "concept_code": "loops",
+                    "kind": "attempt",
+                    "success": False,
+                    "weight": 1.0,
+                    "hint_level": 0,
+                    "misconception_code": "UNKNOWN_CODE_FROM_MODEL",
+                    "source_id": "ex-1",
+                    "occurred_at": "2026-01-01T12:00:00Z",
+                },
+                {
+                    "id": "e2",
+                    "concept_code": "loops",
+                    "kind": "attempt",
+                    "success": False,
+                    "weight": 1.0,
+                    "hint_level": 0,
+                    "misconception_code": "LOOP_OFF_BY_ONE",
+                    "source_id": "ex-2",
+                    "occurred_at": "2026-01-01T12:05:00Z",
+                },
+            ]
+        }
+    )
+    app = create_app()
+    app.dependency_overrides[get_supabase_client] = lambda: fake
+    app.dependency_overrides[require_user] = lambda: AuthenticatedUser(
+        user_id="user-a", token="tok-a"
+    )
+
+    resp = TestClient(app).get("/v1/progress")
+    assert resp.status_code == 200
+    body = resp.json()
+    loops = next(c for c in body["concepts"] if c["code"] == "loops")
+    assert loops["status"] == "practising"
+    assert [m["code"] for m in body["misconceptions"]] == ["LOOP_OFF_BY_ONE"]
+    assert [r["code"] for r in fake.upserted_mis_rows] == ["LOOP_OFF_BY_ONE"]
+    assert fake.call_counts["list_misconception_types"] == 1

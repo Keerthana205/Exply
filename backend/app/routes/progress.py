@@ -1,4 +1,5 @@
 import asyncio
+import logging
 from collections import Counter
 from datetime import UTC, datetime
 from typing import Any
@@ -58,8 +59,10 @@ async def get_progress(
             reassessment_hours=delay,
             concepts=concepts,
             evidence_rows=evidence_rows,
+            mis_types=mis_types,
         )
     except Exception:
+        logging.getLogger("exply").exception("progress_recompute_failed")
         concept_states, mis_states = {}, {}
 
     recs = select_recommendations(
