@@ -40,6 +40,7 @@ Developers who want to run the backend locally or contribute to Exply need:
    - `supabase/migrations/004_exercises_and_attempts.sql`
    - `supabase/migrations/005_learner_intelligence.sql`
    - `supabase/migrations/006_evidence_exercise_fk.sql`
+   - `supabase/migrations/007_ai_usage_rate_limit.sql`
 2. Open **Authentication -> Sign In / Providers -> Email** and enable **Confirm email**.
 3. Open **Authentication -> URL Configuration -> Redirect URLs** and add:
    - `vscode://exply-local.exply/auth-callback`

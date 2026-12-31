@@ -4,6 +4,7 @@ from dataclasses import dataclass
 from typing import Any
 
 from app.ai.gemini_client import AIClient
+from app.ai.redact import redact_secrets
 from app.ai.validator import parse_and_validate_grade
 from app.errors import AppError
 
@@ -222,7 +223,7 @@ def evaluate_explain_code(
         f"Code:\n{prompt.get('code', '')}\n\n"
         f"Checklist:\n"
         + "\n".join(f"- {item}" for item in checklist)
-        + f"\n\nLearner answer:\n{answer.strip()}\n"
+        + f"\n\nLearner answer:\n{redact_secrets(answer.strip())}\n"
     )
 
     try:

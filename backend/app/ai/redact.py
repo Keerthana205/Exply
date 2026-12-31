@@ -9,11 +9,11 @@ _PATTERNS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\bAKIA[0-9A-Z]{16}\b"), "[REDACTED_AWS_KEY]"),
     # Bearer tokens
     (re.compile(r"(?i)(Bearer\s+)[0-9A-Za-z\-_.]{20,}"), r"\1[REDACTED_TOKEN]"),
-    # Assignments like api_key = "...", password = '...', token: "..."
+    # Assignments like DB_PASSWORD = "...", client_secret: '...', {"password": "..."}
     (
         re.compile(
-            r"(?i)\b((?:api_?key|secret|token|password|passwd|auth_?token)\s*[:=]\s*)"
-            r"(['\"])([^'\"]{6,})\2"
+            r"(?i)((?:api_?key|secret|token|password|passwd)(?:_key)?"
+            r"['\"]?\s*[:=]\s*)(['\"])([^'\"]{6,})\2"
         ),
         r"\1\2[REDACTED]\2",
     ),
