@@ -2,7 +2,7 @@
   "name": "exply",
   "displayName": "Exply",
   "description": "Think. Understand. Solve. An AI-powered Python learning mentor for VS Code.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "exply-local",
   "repository": {
     "type": "git",

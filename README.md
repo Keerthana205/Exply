@@ -4,7 +4,7 @@ Think. Understand. Solve.
 
 Exply is a VS Code extension that helps Python beginners understand code, debug errors themselves, and practise concepts with an evidence-based learner model.
 
-**[Download Exply v0.1.0](https://github.com/Keerthana205/Exply/releases/tag/v0.1.0)**
+**[Download Exply v0.1.1](https://github.com/Keerthana205/Exply/releases/latest)**
 
 A portfolio project, not a commercial product.
 
